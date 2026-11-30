@@ -13,10 +13,11 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - name: Install NDK and CMake
+      - name: Accept Android licenses
         run: |
-          yes | sdkmanager --licenses > /dev/null 2>&1 || true
-          sdkmanager --install "ndk;25.1.8937393" "cmake;3.22.1"
+          SM=$(find "$ANDROID_HOME" -name sdkmanager -type f | head -1)
+          echo "sdkmanager=$SM"
+          yes | "$SM" --licenses >/dev/null 2>&1 || true
       - name: Build APK
         run: |
           chmod +x ./gradlew
