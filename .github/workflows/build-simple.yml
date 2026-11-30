@@ -18,6 +18,10 @@ jobs:
           SM=$(find "$ANDROID_HOME" -name sdkmanager -type f | head -1)
           echo "sdkmanager=$SM"
           yes | "$SM" --licenses >/dev/null 2>&1 || true
+      - name: Patch gradle.properties
+        run: |
+          sed -i '/org.gradle.java.home/d' gradle.properties
+          grep -v '^$' gradle.properties | head -20
       - name: Build APK
         run: |
           chmod +x ./gradlew
